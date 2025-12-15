@@ -8,6 +8,8 @@ import NavigationScroll from 'layout/NavigationScroll';
 
 import ThemeCustomization from 'themes';
 
+import { KeycloakProvider } from './service/KeycloakContext'
+
 // auth provider
 
 // ==============================|| APP ||============================== //
@@ -16,9 +18,11 @@ export default function App() {
   return (
     <ThemeCustomization>
       <NavigationScroll>
-        <>
-          <RouterProvider router={router} />
-        </>
+        <KeycloakProvider>
+          <>
+            <RouterProvider router={router} />
+          </>
+        </KeycloakProvider>
       </NavigationScroll>
     </ThemeCustomization>
   );

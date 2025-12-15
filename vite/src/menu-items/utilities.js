@@ -15,6 +15,7 @@ const utilities = {
   id: 'utilities',
   title: 'Utilities',
   type: 'group',
+  allowedRoles: ['admin'],
   children: [
     {
       id: 'util-typography',
@@ -22,7 +23,8 @@ const utilities = {
       type: 'item',
       url: '/typography',
       icon: icons.IconTypography,
-      breadcrumbs: false
+      breadcrumbs: false,
+     
     },
     {
       id: 'util-color',

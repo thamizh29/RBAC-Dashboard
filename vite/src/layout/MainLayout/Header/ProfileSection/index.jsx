@@ -31,6 +31,7 @@ import useConfig from 'hooks/useConfig';
 // assets
 import User1 from 'assets/images/users/user-round.svg';
 import { IconLogout, IconSearch, IconSettings, IconUser } from '@tabler/icons-react';
+import { useKeycloak } from '../../../../service/KeycloakContext';
 
 // ==============================|| PROFILE MENU ||============================== //
 
@@ -42,6 +43,7 @@ export default function ProfileSection() {
   const [notification, setNotification] = useState(false);
   const [selectedIndex] = useState(-1);
   const [open, setOpen] = useState(false);
+  const { logout } = useKeycloak()
 
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
@@ -241,7 +243,7 @@ export default function ProfileSection() {
                             }
                           />
                         </ListItemButton>
-                        <ListItemButton sx={{ borderRadius: `${borderRadius}px` }} selected={selectedIndex === 4}>
+                        <ListItemButton onClick={logout} sx={{ borderRadius: `${borderRadius}px` }} selected={selectedIndex === 4}>
                           <ListItemIcon>
                             <IconLogout stroke={1.5} size="20px" />
                           </ListItemIcon>
